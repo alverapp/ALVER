@@ -103,5 +103,75 @@ alert("Lütfen ne aradığını yaz.");
 }
 }
 </script>
+<section id="ilan-olustur" style="max-width:600px;margin:30px auto;padding:25px;background:#111827;border-radius:15px;color:white;">
+<h2 style="color:#65ead9;text-align:center;">🤝 İlan Oluştur</h2>
+
+<form id="ilanForm">
+
+<label>İlan Başlığı</label>
+<input type="text" id="baslik" placeholder="Ne satıyorsun?" required style="width:100%;padding:13px;margin:10px 0;border-radius:8px;">
+
+<label>Kategori</label>
+<select id="kategori" required style="width:100%;padding:13px;margin:10px 0;">
+<option value="">Kategori seç</option>
+<option>Elektronik</option>
+<option>Giyim</option>
+<option>Ev ve Yaşam</option>
+<option>Otomobil</option>
+<option>Telefon</option>
+<option>Spor</option>
+<option>Diğer</option>
+</select>
+
+<label>Fiyat (TL)</label>
+<input type="number" id="fiyat" placeholder="Fiyat gir" required style="width:100%;padding:13px;margin:10px 0;">
+
+<label>Şehir</label>
+<input type="text" id="sehir" placeholder="Örn: Kocaeli" required style="width:100%;padding:13px;margin:10px 0;">
+
+<label>Ürün Açıklaması</label>
+<textarea id="aciklama" placeholder="Ürününü anlat..." required style="width:100%;padding:13px;margin:10px 0;min-height:100px;"></textarea>
+
+<label>Ürün Fotoğrafı</label>
+<input type="file" id="fotograf" accept="image/*" style="width:100%;padding:13px;margin:10px 0;">
+
+<button type="submit" style="width:100%;padding:15px;background:#063f42;color:white;border:0;border-radius:10px;font-size:18px;font-weight:bold;">
+🤝 İlanı Yayınla
+</button>
+
+</form>
+
+<div id="ilanSonuc" style="margin-top:20px;"></div>
+</section>
+
+<script>
+document.getElementById("ilanForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let baslik=document.getElementById("baslik").value;
+let kategori=document.getElementById("kategori").value;
+let fiyat=document.getElementById("fiyat").value;
+let sehir=document.getElementById("sehir").value;
+let aciklama=document.getElementById("aciklama").value;
+let foto=document.getElementById("fotograf").files[0];
+
+let sonuc=document.getElementById("ilanSonuc");
+
+let resim=foto ? URL.createObjectURL(foto) : "";
+
+sonuc.innerHTML=`
+<div style="background:#063f42;padding:18px;border-radius:12px;">
+<h3>İlanın hazır!</h3>
+${resim ? `<img src="${resim}" style="width:100%;max-height:250px;object-fit:contain;">` : ""}
+<h2>${baslik}</h2>
+<p>Kategori: ${kategori}</p>
+<h3>${fiyat} TL</h3>
+<p>Şehir: ${sehir}</p>
+<p>${aciklama}</p>
+</div>
+`;
+
+});
+</script>
 </body>
 </html>
